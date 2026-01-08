@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>عين - نموذج أولي كامل</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="surface" role="application" aria-label="واجهة عين الصوتية">
+    <div id="status" aria-live="polite">جاهز</div>
+
+    <!-- عرض الكاميرا (مخفي بصريًا، لكنه موجود) -->
+    <section id="cameraWrap" aria-hidden="true">
+      <video id="camera" autoplay playsinline muted></video>
+      <canvas id="frame"></canvas>
+    </section>
+
+    <!-- تلميح صغير (اختياري) -->
+    <div id="hint" aria-hidden="true">
+      Tap للاستماع · Long Press للتحدث · يمين=تكرار · يسار=إيقاف · أسفل=مساعدة · أعلى=تبديل الوضع
+    </div>
+  </main>
+
+  <!-- Tesseract.js OCR -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
